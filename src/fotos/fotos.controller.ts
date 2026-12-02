@@ -1,8 +1,10 @@
-import {Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, HttpCode, Post, Query} from '@nestjs/common';
+import {Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, HttpCode, Post, Query, HttpStatus} from '@nestjs/common';
 import { FotosService } from './fotos.service.js';
 import { QueryFotosDto } from './dto/query-fotos.dto.js';
 import { CreateFotoDto } from './dto/create-foto.dto.js';
 import { UpdateFotoDto } from './dto/update-foto.dto.js';
+import { Public, Roles } from '../auth/decorators.js';
+import { Rol } from './entities/usuario.entity.js';
 
 @Controller('fotos')
 export class FotosController {
@@ -10,18 +12,13 @@ export class FotosController {
         private readonly fotosService: FotosService,
     ) {}
 
-
+    @Public()
     @Get()
     findAll(@Query() filtro: QueryFotosDto) {
         return this.fotosService.findAll(filtro);
     }
 
-    /*@Get()
-    findAll() {
-        return this.fotosService.findAll();
-    }
-    */
-
+    @Public()
     @Get(':id')
     findOne(@Param('id', ParseIntPipe) id:number) {
         return this.fotosService.findOne(id);
@@ -37,8 +34,9 @@ export class FotosController {
         return this.fotosService.update(id, dto);
     }
 
+    @Roles(Rol.ADMIN)
     @Delete(':id')
-    @HttpCode(204)
+    @HttpCode(HttpStatus.NO_CONTENT)
     remove(@Param('id', ParseIntPipe) id: number) {
         return this.fotosService.remove(id);
     }

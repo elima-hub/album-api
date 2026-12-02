@@ -16,7 +16,7 @@ Content-Type: application/json
 }
 
 ### Actualizar parcialmente
-PATCH {{api}}/fotos/21
+PATCH {{api}}/fotos/26
 Content-Type: application/json
 
 { "calificacion": 5 }
