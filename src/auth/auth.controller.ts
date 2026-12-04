@@ -3,6 +3,9 @@ import { AuthService } from './auth.service.js';
 import { UsuariosService } from '../usuarios/usuarios.service.js';
 import { Public } from './decorators.js';
 import { Post, Body, HttpCode, Get, Req } from '@nestjs/common';
+import { RegistroDto } from './dto/registro.dto.js';
+import { LoginDto } from './dto/login.dto.js';
+
 
 @Controller('auth')
 export class AuthController {
@@ -25,7 +28,7 @@ export class AuthController {
     }
 
     @Get('perfil')
-    perfil(@Req() req: { usuarios: {sub: number}}) {
-        return this.usuariosServcie.findBy(req.usuarios.sub);
+    perfil(@Req() req: { usuario: {sub: number}}) {
+        return this.usuariosServcie.findBy(req.usuario.sub);
     }
 }

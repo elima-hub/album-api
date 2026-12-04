@@ -19,7 +19,7 @@ export class AuthGuard implements CanActivate {
         if (esPublica) return true;
 
         const request = context.switchToHttp().getRequest();
-        const[tipo, token] = request.headers.authorizacion?.split(' ') ?? [];
+        const[tipo, token] = request.headers.authorization?.split(' ') ?? [];
         if(tipo !== 'Bearer' || !token ){
             throw new UnauthorizedException('Token no proporcionado');
         }
