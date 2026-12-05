@@ -3,7 +3,9 @@ import { AlbumesService } from './albumes.service.js';
 import { CreateAlbumDto } from './dto/create-album.dto.js';
 import { UpdateAlbumDto } from './dto/update-album.dto.js';
 import { Public } from '../auth/decorators.js';
+import { ApiTags } from '@nestjs/swagger';
 
+@ApiTags('albumes')
 @Controller('albumes')
 @Public()
 export class AlbumesController {

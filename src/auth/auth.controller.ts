@@ -5,8 +5,9 @@ import { Public } from './decorators.js';
 import { Post, Body, HttpCode, Get, Req } from '@nestjs/common';
 import { RegistroDto } from './dto/registro.dto.js';
 import { LoginDto } from './dto/login.dto.js';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
-
+@ApiTags('auth')
 @Controller('auth')
 export class AuthController {
     constructor(
@@ -27,6 +28,7 @@ export class AuthController {
         return this.authService.login(dto)
     }
 
+    @ApiBearerAuth()
     @Get('perfil')
     perfil(@Req() req: { usuario: {sub: number}}) {
         return this.usuariosServcie.findBy(req.usuario.sub);

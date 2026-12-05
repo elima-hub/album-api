@@ -4,6 +4,8 @@ import { DataSource } from "typeorm";
 import { Foto } from "./fotos/entities/foto.entity.js";
 import { Album } from "./albumes/entities/album.entity.js";
 import { Etiqueta } from "./fotos/entities/etiqueta.entity.js";
+import bcrypt from "bcryptjs";
+import { Rol, Usuario } from "./fotos/entities/usuario.entity.js";
 
 const app = await NestFactory.createApplicationContext(AppModule);
 const ds = app.get(DataSource);
@@ -11,6 +13,17 @@ const ds = app.get(DataSource);
 await ds.query (
     'TRUNCATE fotos_etiquetas, fotos, etiquetas, albumes RESTART IDENTITY CASCADE',
 );
+
+const usuariosRepo = ds.getRepository(Usuario);
+if (!(await usuariosRepo.findOneBy({ email: 'admin@album.com' }))) {
+    await usuariosRepo.save({
+        nombre: 'Admin',
+        email: 'admin@album.com',
+        password: await bcrypt.hash('Admin12345', 10),
+        rol: Rol.ADMIN,
+    });
+}
+
 const albumes = await ds.getRepository(Album).save(
     ['Viajes', 'Guayaquil', 'Naturaleza'].map((nombre) => ({ nombre })),
 );
@@ -31,5 +44,7 @@ for (let i=1; i <= 20; i++){
 
 });
 }
+
+console.log('Usuario admin@album.com / Admin12345');
 
 await app.close();
