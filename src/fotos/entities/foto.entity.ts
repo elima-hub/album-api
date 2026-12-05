@@ -2,6 +2,7 @@ import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateCol
 import { Album } from "../../albumes/entities/album.entity.js";
 import { Etiqueta } from "./etiqueta.entity.js";
 import { ManyToOne } from "typeorm";
+import { Usuario } from "./usuario.entity.js";
 
 @Entity('fotos')
 export class Foto {
@@ -36,6 +37,12 @@ export class Foto {
         inverseJoinColumn: { name: 'etiqueta_id'},
     })
     etiquetas: Etiqueta[];
+
+    @ManyToOne(() => Usuario, {
+        onDelete: 'SET NULL',
+        nullable: true,
+    })
+    autor: Usuario | null;
 
     
     @CreateDateColumn()
