@@ -6,7 +6,10 @@ import { UpdateFotoDto } from './dto/update-foto.dto.js';
 import { Public, Roles, UsuarioActual } from '../auth/decorators.js';
 import { Rol } from './entities/usuario.entity.js';
 import type { UsuarioToken } from '../auth/decorators.js';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 
+@ApiTags('fotos')
+@ApiBearerAuth()
 @Controller('fotos')
 export class FotosController {
     constructor(
